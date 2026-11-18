@@ -257,6 +257,7 @@ class TilequantController:
                 self.error(_("The second input image does not exist."), should_report=False)
                 return
             with open(input_image, "rb") as input_file:
+                image: Image.Image
                 try:
                     if not has_second_image or second_input_file is None:
                         # Only one image

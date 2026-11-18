@@ -325,7 +325,9 @@ class BgMenuController:
                         img1 = Image.open(f1)
                         img1.load()
                         if img1.mode == "P":
-                            if len(img1.palette.palette) < 768:
+                            img1_palette = img1.palette
+                            assert img1_palette is not None
+                            if len(img1_palette.palette) < 768:
                                 raise UserValueError(
                                     _(
                                         "The image for the first layer has less than 256 colors. Please make sure the image contains 256 colors, even if less are used."
@@ -336,7 +338,9 @@ class BgMenuController:
                         img2 = Image.open(f2)
                         img2.load()
                         if img2.mode == "P":
-                            if len(img2.palette.palette) < 768:
+                            img2_palette = img2.palette
+                            assert img2_palette is not None
+                            if len(img2_palette.palette) < 768:
                                 raise UserValueError(
                                     _(
                                         "The image for the second layer has less than 256 colors. Please make sure the image contains 256 colors, even if less are used."

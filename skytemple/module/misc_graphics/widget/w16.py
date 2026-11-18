@@ -15,6 +15,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with SkyTemple.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
+from PIL.Image import Resampling
 import logging
 import os
 import re
@@ -184,4 +185,4 @@ class StMiscGraphicsW16Page(Gtk.Box):
         return draw_area
 
     def _get_surface(self, img: Image.Image):
-        return pil_to_cairo_surface(img.resize((64, 64), Image.NEAREST).convert("RGBA"))
+        return pil_to_cairo_surface(img.resize((64, 64), Resampling.NEAREST).convert("RGBA"))
