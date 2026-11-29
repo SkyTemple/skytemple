@@ -38,7 +38,7 @@ dependencies = [
     "pygal >= 2.4.0",
     "CairoSVG >= 2.4.2",
     "psutil >= 5.9.0",
-    "sentry-sdk >= 1.5",
+    "sentry-sdk >= 1.5, < 3",
     "packaging",
     "wheel"
 ]
