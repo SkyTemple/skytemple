@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: skytemple\n"
 "Report-Msgid-Bugs-To: https://translate.skytemple.org\n"
-"POT-Creation-Date: 2026-08-12 00:10+0000\n"
+"POT-Creation-Date: 2026-11-30 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -844,7 +844,7 @@ msgid "String mentioned above is replaced by a default text when applying"
 msgstr ""
 
 #: /dev/fd/63:203 /dev/fd/63:422
-msgid "Only interruptions don't heal HP"
+msgid "Heal team when exiting dungeon:"
 msgstr ""
 
 #: /dev/fd/63:204 /dev/fd/63:423
@@ -1313,11 +1313,6 @@ msgstr ""
 msgid "No match found for rule {orig_rule}. Input set correct?"
 msgstr ""
 
-#: skytemple-files/skytemple_files/common/exceptions/outdated_patch_dependency.py:20
-#, python-brace-format
-msgid "The patch {self.patch_name} cannot be applied because the following patches it depends on are outdated:"
-msgstr ""
-
 #: skytemple-files/skytemple_files/common/exceptions/outdated_patch_dependency.py:24
 msgid ""
 "\n"
@@ -1418,10 +1413,6 @@ msgstr ""
 
 #: skytemple-files/skytemple_files/common/ppmdu_config/script_data.py:331
 msgid "Down Left"
-msgstr ""
-
-#: skytemple-files/skytemple_files/common/rw_value.py:439
-msgid "'{str(value)}' cannot be encoded as a shifted immediate."
 msgstr ""
 
 #: skytemple-files/skytemple_files/common/sprite_util.py:94
@@ -1660,6 +1651,7 @@ msgstr ""
 #: skytemple/skytemple/data/widget/script/main.ui:353
 #: skytemple/skytemple/data/widget/script/ssa.ui:2118
 #: skytemple/skytemple/data/widget/symbols/main.ui:302
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:885
 #: skytemple/skytemple/module/lists/controller/actor_list.glade:199
 #: skytemple/skytemple/module/lists/controller/object_list.glade:193
 #: skytemple/skytemple/module/script/widget/ssa.py:1673
@@ -1672,6 +1664,10 @@ msgstr ""
 
 #: skytemple-files/skytemple_files/data/item_s_p/model.py:78
 msgid "? (Only all the Eeveelutions, and the Tyrogue line have items with this type!)"
+msgstr ""
+
+#: skytemple-files/skytemple_files/data/item_s_p/model.py:103
+msgid "Slot"
 msgstr ""
 
 #: skytemple-files/skytemple_files/data/md/protocol.py:68
@@ -2497,6 +2493,10 @@ msgstr ""
 msgid "Re-uses Floor"
 msgstr ""
 
+#: skytemple-files/skytemple_files/dungeon_data/mappa_bin/validator/exception.py:74
+msgid "dungeon"
+msgstr ""
+
 #: skytemple-files/skytemple_files/dungeon_data/mappa_bin/validator/exception.py:76
 #, python-brace-format
 msgid "Re-uses floors that are already used by {name}."
@@ -2917,16 +2917,6 @@ msgstr ""
 
 #: skytemple-files/skytemple_files/hardcoded/fixed_floor.py:175
 msgid "Bazaar Escape"
-msgstr ""
-
-#: skytemple-files/skytemple_files/hardcoded/guest_pokemon.py:54
-#, python-brace-format
-msgid "'{guest1_index}' is not a valid guest pokémon index"
-msgstr ""
-
-#: skytemple-files/skytemple_files/hardcoded/guest_pokemon.py:58
-#, python-brace-format
-msgid "'{guest2_index}' is not a valid guest pokémon index"
 msgstr ""
 
 #: skytemple-files/skytemple_files/hardcoded/menus.py:69
@@ -3878,7 +3868,6 @@ msgstr ""
 #: skytemple-ssb-debugger/skytemple_ssb_debugger/controller/desmume_control_ui/PyDeSmuMe_controls.glade:1484
 #: skytemple-ssb-debugger/skytemple_ssb_debugger/controller/desmume_control_ui/PyDeSmuMe_controls.glade:1496
 #: skytemple-ssb-debugger/skytemple_ssb_debugger/controller/desmume_control_ui/PyDeSmuMe_controls.glade:1508
-#, python-format
 msgid "%d:0"
 msgstr ""
 
@@ -5323,6 +5312,7 @@ msgid "_OK"
 msgstr ""
 
 #: skytemple/skytemple/_i18n.py:37
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:885
 #: skytemple/skytemple/module/dungeon/widget/floor.py:2453
 msgid "No"
 msgstr ""
@@ -5332,6 +5322,7 @@ msgid "_No"
 msgstr ""
 
 #: skytemple/skytemple/_i18n.py:39
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:885
 #: skytemple/skytemple/module/dungeon/widget/floor.py:2454
 msgid "Yes"
 msgstr ""
@@ -5698,6 +5689,8 @@ msgstr ""
 
 #: skytemple/skytemple/data/widget/bgp/bgp.ui:35
 #: skytemple/skytemple/data/widget/dungeon_graphics/dungeon_bg.ui:1094
+#: skytemple/skytemple/module/dungeon_graphics/module.py:161
+#: skytemple/skytemple/module/dungeon_graphics/widget/main.py:166
 msgid "Background"
 msgstr ""
 
@@ -6302,6 +6295,9 @@ msgid "Here you can edit the entities that can be placed in fixed rooms. Entitie
 msgstr ""
 
 #: skytemple/skytemple/data/widget/dungeon/fixed_rooms.ui:299
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:177
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:561
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:598
 msgid "Tile"
 msgstr ""
 
@@ -6323,6 +6319,10 @@ msgstr ""
 #: skytemple/skytemple/data/widget/moves_items/item_lists.ui:1645
 #: skytemple/skytemple/data/widget/moves_items/item_lists.ui:1799
 #: skytemple/skytemple/data/widget/moves_items/item_lists.ui:1953
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:870
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:187
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:583
+#: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:599
 msgid "Item"
 msgstr ""
 
@@ -6422,6 +6422,7 @@ msgstr ""
 
 #: skytemple/skytemple/data/widget/dungeon/fixed_rooms.ui:961
 #: skytemple/skytemple/data/widget/monster/level_up.ui:380
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:870
 msgid "Stats"
 msgstr ""
 
@@ -6620,6 +6621,8 @@ msgid "Floor Number"
 msgstr ""
 
 #: skytemple/skytemple/data/widget/dungeon/floor.ui:1196
+#: skytemple/skytemple/module/dungeon_graphics/module.py:148
+#: skytemple/skytemple/module/dungeon_graphics/widget/main.py:166
 msgid "Tileset"
 msgstr ""
 
@@ -10672,6 +10675,14 @@ msgstr ""
 msgid "No. {i}"
 msgstr ""
 
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:870
+msgid "Tile Properties"
+msgstr ""
+
+#: skytemple/skytemple/module/dungeon/widget/fixed.py:885
+msgid "Impassable"
+msgstr ""
+
 #: skytemple/skytemple/module/dungeon/widget/fixed_rooms.py:713
 msgid "n/a"
 msgstr ""
@@ -11613,6 +11624,11 @@ msgstr ""
 msgid "<Uses marker of entry {entry.reference_id}>"
 msgstr ""
 
+#: skytemple/skytemple/module/lists/widget/world_map.py:255
+#: skytemple/skytemple/module/lists/widget/world_map.py:257
+msgid "Edit Marker"
+msgstr ""
+
 #: skytemple/skytemple/module/lists/widget/world_map.py:279
 msgid "<Don't show on map>"
 msgstr ""
@@ -12237,6 +12253,10 @@ msgstr ""
 msgid "This Pokémon has no moves."
 msgstr ""
 
+#: skytemple/skytemple/module/monster/widget/level_up.py:581
+msgid "Stats Graph"
+msgstr ""
+
 #: skytemple/skytemple/module/monster/widget/level_up.py:611
 msgid "CSV (*.csv)"
 msgstr ""
@@ -12581,18 +12601,8 @@ msgstr ""
 msgid "Evolution Bonus Info"
 msgstr ""
 
-#: skytemple/skytemple/module/monster/widget/monster.py:1927
-#, python-brace-format
-msgid "A pokémon can't evolve into more than {MAX_EVOS} evolutions."
-msgstr ""
-
 #: skytemple/skytemple/module/monster/widget/monster.py:1931
 msgid "Too much evolutions."
-msgstr ""
-
-#: skytemple/skytemple/module/monster/widget/monster.py:1937
-#, python-brace-format
-msgid "A pokémon can't have more than {MAX_EGGS} children."
 msgstr ""
 
 #: skytemple/skytemple/module/monster/widget/monster.py:1941
@@ -12735,7 +12745,7 @@ msgid ""
 msgstr ""
 
 #: skytemple/skytemple/module/moves_items/widget/item_keys.py:213
-msgid "This key is still used by these items: {', '.join(no_key)}."
+msgid ", "
 msgstr ""
 
 #: skytemple/skytemple/module/moves_items/widget/item_keys.py:214
@@ -13127,7 +13137,6 @@ msgid ""
 msgstr ""
 
 #: skytemple/skytemple/module/portrait/module.py:91
-#: skytemple/skytemple/module/portrait/widget/portrait.py:340
 #, python-brace-format
 msgid "Error for '{name}'."
 msgstr ""
