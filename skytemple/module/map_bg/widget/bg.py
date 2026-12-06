@@ -815,6 +815,8 @@ class StMapBgBgPage(Gtk.Box):
     def _deinit_chunks_icon_view(self):
         """Remove the icon view for the specified layer"""
         icon_view = self.bg_chunks_view
+        if self.current_icon_view_renderer is not None:
+            self.current_icon_view_renderer.stop()
         icon_view.clear()
         icon_view.set_model(None)
 
