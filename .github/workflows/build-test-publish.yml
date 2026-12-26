@@ -251,6 +251,15 @@ jobs:
       - name: Run generator
         run: |
           python3 -u installer/linux-flatpak/generator.py nightly
+      - name: Make Flatpak installation writable (move out of overlayfs)
+        run: |
+          for dir in $(flatpak --installations); do
+            if [ -d "$dir" ]; then
+              sudo cp -a "$dir" "$dir.tmp"
+              sudo rm -rf "$dir"
+              sudo mv "$dir.tmp" "$dir"
+            fi
+          done
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         name: Build Flatpak
         with:
