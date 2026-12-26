@@ -13,16 +13,16 @@ curl https://skytemple.org/build_deps/armips.exe -O
 
 # Install themes
 curl https://skytemple.org/build_deps/Arc.zip -O
-unzip Arc.zip
+Expand-Archive -Path Arc.zip -DestinationPath . -Force
 curl https://skytemple.org/build_deps/ZorinBlue.zip -O
-unzip ZorinBlue.zip
+Expand-Archive -Path ZorinBlue.zip -DestinationPath . -Force
 
 # SDL2
 curl https://skytemple.org/build_deps/SDL2.dll -O
 
 # Install NSIS
 curl https://skytemple.org/build_deps/nsis.zip -O
-unzip -o nsis.zip -d "C:\Program Files (x86)\NSIS"
+Expand-Archive -Path nsis.zip -DestinationPath "C:\Program Files (x86)\NSIS" -Force
 
 python -m venv C:\skytemple-venv
 C:\skytemple-venv\Scripts\activate.ps1
