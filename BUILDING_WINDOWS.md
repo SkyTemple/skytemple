@@ -88,6 +88,8 @@ Compile GTK3 with GI and with the Python PyGObject Wheels.
 gvsbuild build --enable-gi --py-wheel gtk3 pygobject openssl gettext gtksourceview4 hicolor-icon-theme adwaita-icon-theme
 ```
 
+Depending on your environment, you may need to add `--vs-ver vs2026`.
+
 This may take a while.
 
 ### 5. Update environment variables
