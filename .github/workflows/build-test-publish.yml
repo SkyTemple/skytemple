@@ -441,7 +441,7 @@ jobs:
         if: "!startsWith(github.ref, 'refs/tags/')"
         run: |
           perl -i -pe "s/version\s*=\s*\"(.*?)(\.rc.*|\.a.*|\.post.*)?\"/version=\"\1.dev0+${GITHUB_SHA::8}\"/" pyproject.toml
-          echo "IS_DEV_BUILD=1" >> $GITHUB_ENV
+          echo "IS_DEV_BUILD=0" >> $GITHUB_ENV
       - name: Note version
         run: |
           python3 -m venv .yq-venv
@@ -517,7 +517,7 @@ jobs:
         if: "!startsWith(github.ref, 'refs/tags/')"
         run: |
           perl -i -pe "s/version\s*=\s*\"(.*?)(\.rc.*|\.a.*|\.post.*)?\"/version=\"\1.dev0+${GITHUB_SHA::8}\"/" pyproject.toml
-          echo "IS_DEV_BUILD=1" >> $GITHUB_ENV
+          echo "IS_DEV_BUILD=0" >> $GITHUB_ENV
       - name: Note version
         run: |
           python3 -m venv .yq-venv
