@@ -47,6 +47,17 @@ if ($env:IS_DEV_BUILD) {
   bash .\install-skytemple-components-from-git.sh
 }
 
+# PyGObject 3.58+ on Windows no longer adds PATH entries via os.add_dll_directory;
+# PyInstaller's gi hook subprocesses need this so they can import gi and bundle typelibs/DLLs.
+@'
+import os
+
+# PyGObject 3.58+ on Windows requires GTK's bin directory to be registered explicitly
+# so PyInstaller's gi hook subprocesses can import gi and collect typelibs/DLLs.
+if os.path.isdir(r"C:\gtk-build\gtk\x64\release\bin"):
+    os.add_dll_directory(r"C:\gtk-build\gtk\x64\release\bin")
+'@ | Set-Content -Path "C:\skytemple-venv\Lib\site-packages\sitecustomize.py" -Encoding utf8
+
 pyinstaller --log-level=DEBUG skytemple.spec
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
