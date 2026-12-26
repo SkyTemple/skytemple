@@ -441,6 +441,8 @@ jobs:
             installer/skytemple-*.exe
 
   package-mac:
+    # Disabled: Homebrew dropped Intel macOS support, causing source builds to fail
+    if: false
     runs-on: macos-26-intel
     name: Build and package for Mac OS (Intel)
     steps:
