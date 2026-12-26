@@ -16,7 +16,9 @@ on:
 
 jobs:
   typechecks:
-    runs-on: ubuntu-latest
+    # pycairo 1.18.2 is broken on 3.13
+    # ubuntu-latest uses a newer gcc that turns the resulting warning into an error
+    runs-on: ubuntu-22.04
     name: Type checks
     strategy:
       fail-fast: false
