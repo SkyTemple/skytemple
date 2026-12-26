@@ -1327,17 +1327,17 @@ class StScriptSsaPage(Gtk.Box):
         tree, l_iter = self._get_list_tree_and_iter_for(entity)
         if l_iter is not None:
             if isinstance(entity, SsaActor):
-                for i, f in enumerate(self._list_entry_generate_actor(layer, entity)):
-                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = f
+                for i, v in enumerate(self._list_entry_generate_actor(layer, entity)):
+                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = v
             elif isinstance(entity, SsaObject):
-                for i, f in enumerate(self._list_entry_generate_object(layer, entity)):
-                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = f
+                for i, v in enumerate(self._list_entry_generate_object(layer, entity)):
+                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = v
             elif isinstance(entity, SsaPerformer):
-                for i, f in enumerate(self._list_entry_generate_performer(layer, entity)):
-                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = f
+                for i, v in enumerate(self._list_entry_generate_performer(layer, entity)):
+                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = v
             elif isinstance(entity, SsaEvent):
-                for i, f in enumerate(self._list_entry_generate_trigger(layer, entity)):
-                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = f
+                for i, v in enumerate(self._list_entry_generate_trigger(layer, entity)):
+                    typing.cast(Gtk.ListStore, assert_not_none(tree.get_model()))[l_iter][i] = v
 
     def _get_list_for(self, entity) -> Gtk.TreeView:
         if isinstance(entity, SsaActor):
