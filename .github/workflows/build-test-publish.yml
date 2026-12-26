@@ -405,7 +405,7 @@ jobs:
           pip install --force-reinstall (Resolve-Path C:\gtk-build\build\x64\release\pycairo\dist\pycairo*.whl)
           
           # Check GObject availability
-          python -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import GObject, Gio, GLib, Gtk, Gdk'
+          python -c 'import os; os.add_dll_directory(r"C:\gtk-build\gtk\x64\release\bin"); import gi; gi.require_version("Gtk", "3.0"); from gi.repository import GObject, Gio, GLib, Gtk, Gdk'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
           cd installer
