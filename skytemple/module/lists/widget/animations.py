@@ -155,7 +155,7 @@ class StListsAnimationsPage(Gtk.Stack):
         tmp_view = []
         for i, e in enumerate(self.animations.trap_table):
             tmp_view.append([i, self._string_provider.get_value(StringType.TRAP_NAMES, i), e.anim])
-        for x in sorted(tmp_view, key=lambda x: x[1]):
+        for x in sorted(tmp_view, key=lambda x: str(x[1])):
             tree_store.append(x)
         tree_store = self.items_store
         tree_store.clear()
@@ -169,7 +169,7 @@ class StListsAnimationsPage(Gtk.Stack):
                     e.anim2,
                 ]
             )
-        for x in sorted(tmp_view, key=lambda x: x[1]):
+        for x in sorted(tmp_view, key=lambda x: str(x[1])):
             tree_store.append(x)
         self._update_general()
         self._update_moves()
