@@ -459,6 +459,8 @@ jobs:
           echo "PACKAGE_VERSION=$(tomlq '.project.version' pyproject.toml -r)" >> $GITHUB_ENV
       - name: Install base packages
         run: |
+          brew install python@3.15 || true
+          /usr/local/opt/python@3.15/bin/python3.15 -m ensurepip --upgrade || true
           brew reinstall gobject-introspection
           brew install enchant pygobject3 gtk+3 python@3.12 gtksourceview4 adwaita-icon-theme sdl12-compat sdl2 cmake
           echo "PATH=/usr/local/opt/python@3.12/bin:/usr/local/bin:$PATH" >> $GITHUB_ENV
@@ -536,6 +538,8 @@ jobs:
           echo "PACKAGE_VERSION=$(tomlq '.project.version' pyproject.toml -r)" >> $GITHUB_ENV
       - name: Install base packages
         run: |
+          brew install python@3.15 || true
+          /usr/local/opt/python@3.15/bin/python3.15 -m ensurepip --upgrade || true
           brew reinstall gobject-introspection
           brew install enchant pygobject3 gtk+3 python@3.12 gtksourceview4 adwaita-icon-theme sdl12-compat sdl2 cmake
           echo "PATH=/usr/local/opt/python@3.12/bin:/usr/local/bin:$PATH" >> $GITHUB_ENV
