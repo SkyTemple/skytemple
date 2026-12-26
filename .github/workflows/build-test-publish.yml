@@ -441,7 +441,7 @@ jobs:
             installer/skytemple-*.exe
 
   package-mac:
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     name: Build and package for Mac OS (Intel)
     steps:
       - name: Checkout
@@ -518,7 +518,7 @@ jobs:
             installer/SkyTemple*.dmg
 
   package-mac-arm64:
-    runs-on: macos-15
+    runs-on: macos-26
     name: Build and package for Mac OS (ARM)
     steps:
       - name: Checkout
