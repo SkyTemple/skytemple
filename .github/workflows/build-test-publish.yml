@@ -330,7 +330,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: "C:\\gtk-build"
-          key: win-gtk-build-2026.12.0-1
+          key: win-gtk-build-2026.1.0-1
       - name: Checkout
         uses: actions/checkout@v4
       # Temporarily move the preinstalled git, it causes errors related to cygwin.
@@ -358,12 +358,19 @@ jobs:
           
           python -m pip install --user pipx
           python -m pipx ensurepath
-          pipx install "gvsbuild==2026.12.0"
+          pipx install "gvsbuild==2026.1.0"
       - name: Build GTK and other libs
         run: |
           $env:path = "C:\pipx_bin;" + $env:path
           
           gvsbuild build --fast-build --ninja-opts -j2 --enable-gi --py-wheel gtk3 pygobject openssl gettext gtksourceview4 hicolor-icon-theme adwaita-icon-theme
+      - name: Dump meson log on failure
+        if: failure()
+        run: |
+          $mesonLog = "C:\gtk-build\build\x64\release\gtk3\_gvsbuild-meson\meson-logs\meson-log.txt"
+          if (Test-Path $mesonLog) {
+              Get-Content $mesonLog -Tail 100
+          }
       - name: Restore git binary
         run: |
           Move-Item "C:\Program Files\Git\usr\notbin" "C:\Program Files\Git\usr\bin"
