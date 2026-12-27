@@ -30,13 +30,16 @@ curl https://skytemple.org/build_deps/ZorinBlue.zip -O
 unzip ZorinBlue.zip > /dev/null
 
 # :(((((((((( PIL ships an old harfbuzz version and PyInstaller is being dumb dumb
+# Similarly, skytemple_ssb_emulator ships an old libglib-2.0.0.dylib missing _g_string_copy
 ARCH=$(uname -m)
 if [ "$ARCH" = "arm64" ]; then
     # ARM homebrew path
     cp -f /opt/homebrew/Cellar/harfbuzz/*/lib/libharfbuzz.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib"
+    cp -f /opt/homebrew/opt/glib/lib/libglib-2.0.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/skytemple_ssb_emulator/.dylibs/libglib-2.0.0.dylib"
 else
     # Intel homebrew path
     cp -f /usr/local/Cellar/harfbuzz/*/lib/libharfbuzz.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib"
+    cp -f /usr/local/opt/glib/lib/libglib-2.0.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/skytemple_ssb_emulator/.dylibs/libglib-2.0.0.dylib"
 fi
 
 # Build the app
