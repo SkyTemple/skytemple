@@ -40,7 +40,7 @@ def capture_user_feedback(feedback: UserFeedback):
         "sent_at": format_timestamp(datetime.now(timezone.utc)),
     }
     envelope = Envelope(headers=headers)
-    envelope.add_item(Item(payload=PayloadRef(json=feedback), type="user_report"))
+    envelope.add_item(Item(payload=PayloadRef(json=feedback), type="user_report"))  # type: ignore[misc]
     client = Hub.current.client
     if client is not None:
         transport = client.transport

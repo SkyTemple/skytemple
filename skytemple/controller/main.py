@@ -733,10 +733,10 @@ class MainController:
             builder_get_assert(self.builder, Gtk.Button, "open_more").set_label(_("Open a ROM"))
             builder_get_assert(self.builder, Gtk.Button, "open_more_main").set_label(_("Open a ROM"))
         else:
-            for f in recent_file_list:
-                dir_name = os.path.dirname(f)
-                file_name = os.path.basename(f)
-                self._recent_files_store.append([f, f"{file_name} ({dir_name})"])
+            for recent_file in recent_file_list:
+                dir_name = os.path.dirname(recent_file)
+                file_name = os.path.basename(recent_file)
+                self._recent_files_store.append([recent_file, f"{file_name} ({dir_name})"])
             open_tree = builder_get_assert(self.builder, Gtk.TreeView, "open_tree")
             open_tree_main = builder_get_assert(self.builder, Gtk.TreeView, "open_tree_main")
 

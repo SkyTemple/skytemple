@@ -1,6 +1,8 @@
 ndspy==4.2.0
 skytemple-rust @ git+https://github.com/skytemple/skytemple-rust
 skytemple-files[spritecollab] @ git+https://github.com/skytemple/skytemple-files
+# Pinned to 10.4.0 for Flatpak offline builds; Pillow 13 requires pybind11 and setuptools>=77
+pillow==10.4.0
 pmdsky-debug-py
 skytemple-dtef==1.8.0
 skytemple-icons==1.3.2

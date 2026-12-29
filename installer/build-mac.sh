@@ -30,14 +30,21 @@ curl https://skytemple.org/build_deps/ZorinBlue.zip -O
 unzip ZorinBlue.zip > /dev/null
 
 # :(((((((((( PIL ships an old harfbuzz version and PyInstaller is being dumb dumb
+# Similarly, skytemple_ssb_emulator.dylibs ships an old libglib-2.0.0.dylib missing _g_string_copy
 ARCH=$(uname -m)
 if [ "$ARCH" = "arm64" ]; then
     # ARM homebrew path
-    cp -f /opt/homebrew/Cellar/harfbuzz/*/lib/libharfbuzz.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib"
+    HOMEBREW_PREFIX=/opt/homebrew
 else
     # Intel homebrew path
-    cp -f /usr/local/Cellar/harfbuzz/*/lib/libharfbuzz.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib"
+    HOMEBREW_PREFIX=/usr/local
 fi
+cp -f "$HOMEBREW_PREFIX"/Cellar/harfbuzz/*/lib/libharfbuzz.0.dylib "$VIRTUAL_ENV/lib/python3.12/site-packages/PIL/.dylibs/libharfbuzz.0.dylib"
+for glib_dylib in "$VIRTUAL_ENV"/lib/python3.12/site-packages/skytemple_ssb_emulator*/libglib-2.0.0.dylib "$VIRTUAL_ENV"/lib/python3.12/site-packages/skytemple_ssb_emulator*/.dylibs/libglib-2.0.0.dylib; do
+    if [ -f "$glib_dylib" ]; then
+        cp -f "$HOMEBREW_PREFIX/opt/glib/lib/libglib-2.0.0.dylib" "$glib_dylib"
+    fi
+done
 
 # Build the app
 pyinstaller --log-level=DEBUG skytemple-mac.spec --noconfirm

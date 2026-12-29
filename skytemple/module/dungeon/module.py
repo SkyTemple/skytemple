@@ -629,7 +629,7 @@ class DungeonModule(AbstractModule):
             return  # nothing to do
         if floors_added < 0:
             # We removed floors
-            for _ in range(0, -floors_added):
+            for _i in range(0, -floors_added):
                 mappa.remove_floor_from_floor_list(mappa_index, floor_offset + number_floors_new)
         else:
             cat_ided = self.project.get_rom_module().get_static_data().dungeon_data.item_categories

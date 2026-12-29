@@ -646,7 +646,7 @@ class RomProject:
             the_binary = getattr(self.get_rom_module().get_static_data().bin_sections, str(binary))
         else:
             the_binary = binary
-        return get_binary_from_rom(self._rom, the_binary)
+        return bytes(get_binary_from_rom(self._rom, the_binary))
 
     def modify_binary(
         self,
@@ -662,7 +662,7 @@ class RomProject:
         with record_span("modify-binary", the_binary.name):
             data = bytearray(self.get_binary(the_binary))
             modify_cb(data)
-            set_binary_in_rom(self._rom, the_binary, data)
+            set_binary_in_rom(self._rom, the_binary, bytes(data))
             self.force_mark_as_modified()
 
     def is_patch_applied(self, patch_name):

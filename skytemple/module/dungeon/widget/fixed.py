@@ -246,9 +246,11 @@ class StDungeonFixedPage(Gtk.Notebook):
                         )
                         self._select_combobox(
                             "utility_tile_direction",
-                            lambda row: row[0] == action_to_copy.direction.ssa_id
-                            if action_to_copy.direction is not None
-                            else False,
+                            lambda row: (
+                                row[0] == action_to_copy.direction.ssa_id
+                                if action_to_copy.direction is not None
+                                else False
+                            ),
                         )
                     else:
                         self.tool_scene_add_entity.set_active(True)
@@ -258,9 +260,11 @@ class StDungeonFixedPage(Gtk.Notebook):
                         )
                         self._select_combobox(
                             "utility_entity_direction",
-                            lambda row: row[0] == action_to_copy.direction.ssa_id
-                            if action_to_copy.direction is not None
-                            else False,
+                            lambda row: (
+                                row[0] == action_to_copy.direction.ssa_id
+                                if action_to_copy.direction is not None
+                                else False
+                            ),
                         )
             # SELECT
             elif self.drawer.interaction_mode == InteractionMode.SELECT:
