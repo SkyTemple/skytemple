@@ -2319,11 +2319,11 @@ class StDungeonFloorPage(Gtk.Box):
             weight_main = 0
             weight_mh = 0
             if row.relative_weight_main != 0:
-                weight_main = last_weight_main + int(10000 * (row.relative_weight_main / sum_of_weights_main))
+                weight_main = last_weight_main + (row.relative_weight_main * 10000) // sum_of_weights_main
                 last_weight_main = weight_main
                 last_weight_main_set_idx = i
             if row.relative_weight_mh != 0:
-                weight_mh = last_weight_mh + int(10000 * (row.relative_weight_mh / sum_of_weights_mh))
+                weight_mh = last_weight_mh + (row.relative_weight_mh * 10000) // sum_of_weights_mh
                 last_weight_mh = weight_mh
                 last_weight_mh_set_idx = i
             self.entry.monsters.append(
@@ -2351,7 +2351,7 @@ class StDungeonFloorPage(Gtk.Box):
         for i, row in enumerate(iter_tree_model(store)):
             weight = 0
             if int(row[3]) != 0:
-                weight = last_weight + int(10000 * (int(row[3]) / sum_of_weights))
+                weight = last_weight + (int(row[3]) * 10000) // sum_of_weights
                 last_weight = weight
                 last_weight_set_idx = i
             weights.append(u16_checked(weight))
@@ -2410,7 +2410,7 @@ class StDungeonFloorPage(Gtk.Box):
                 if row[2]:
                     weight = GUARANTEED
                 elif int(row[4]) != 0:
-                    weight = last_weight + int(10000 * (int(row[4]) / sum_of_weights))
+                    weight = last_weight + (int(row[4]) * 10000) // sum_of_weights
                     last_weight = weight
                     was_set = True
                 if cat is None:
