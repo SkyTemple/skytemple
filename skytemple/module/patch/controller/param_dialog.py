@@ -79,10 +79,36 @@ class ParamDialogController:
             config[param_name] = self._process_control(control, parameters[param_name])
         return config
 
+    def _select_default_index(self, param: Pmd2PatchParameter) -> int:
+        assert param.options
+        if param.default is None:
+            return 0
+        for idx, option in enumerate(param.options):
+            if type(option.value) is type(param.default) and option.value == param.default:
+                return idx
+        if isinstance(param.default, str):
+            raw = param.default.strip()
+            try:
+                parsed = int(raw, 16) if raw.startswith("0x") else int(raw)
+            except ValueError:
+                parsed = None
+            if parsed is not None:
+                int_matches = [
+                    idx
+                    for idx, option in enumerate(param.options)
+                    if type(option.value) is int and option.value == parsed
+                ]
+                if len(int_matches) == 1:
+                    return int_matches[0]
+        str_matches = [idx for idx, option in enumerate(param.options) if str(option.value) == str(param.default)]
+        if len(str_matches) == 1:
+            return str_matches[0]
+        return 0
+
     def _generate_control(self, param: Pmd2PatchParameter):
         if param.type == Pmd2PatchParameterType.INTEGER or param.type == Pmd2PatchParameterType.STRING:
             entry = Gtk.Entry()
-            if param.default:
+            if param.default is not None:
                 entry.set_text(str(param.default))
             return entry
         elif param.type == Pmd2PatchParameterType.SELECT:
@@ -90,7 +116,7 @@ class ParamDialogController:
             assert param.options
             for option in param.options:
                 combobox_text.append(str(option.value), option.label)
-            combobox_text.set_active(0)
+            combobox_text.set_active(self._select_default_index(param))
             return combobox_text
         raise TypeError(f"Unknown parameter type {param.type}")
 
