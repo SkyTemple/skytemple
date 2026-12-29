@@ -43,7 +43,7 @@ pip install '..[eventserver]'
 pip install --force-reinstall (Resolve-Path C:\gtk-build\build\x64\release\pygobject\dist\PyGObject*.whl)
 pip install --force-reinstall (Resolve-Path C:\gtk-build\build\x64\release\pycairo\dist\pycairo*.whl)
 
-if ($env:IS_DEV_BUILD) {
+if ($env:IS_DEV_BUILD -eq "1") {
   bash .\install-skytemple-components-from-git.sh
 }
 
