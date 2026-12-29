@@ -82,15 +82,18 @@ class ParamDialogController:
     def _generate_control(self, param: Pmd2PatchParameter):
         if param.type == Pmd2PatchParameterType.INTEGER or param.type == Pmd2PatchParameterType.STRING:
             entry = Gtk.Entry()
-            if param.default:
+            if param.default is not None:
                 entry.set_text(str(param.default))
             return entry
         elif param.type == Pmd2PatchParameterType.SELECT:
             combobox_text: Gtk.ComboBoxText = Gtk.ComboBoxText()
             assert param.options
-            for option in param.options:
+            active_idx = 0
+            for idx, option in enumerate(param.options):
                 combobox_text.append(str(option.value), option.label)
-            combobox_text.set_active(0)
+                if param.default is not None and str(option.value) == str(param.default):
+                    active_idx = idx
+            combobox_text.set_active(active_idx)
             return combobox_text
         raise TypeError(f"Unknown parameter type {param.type}")
 
