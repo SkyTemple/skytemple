@@ -777,7 +777,7 @@ class StMovesItemsItemListsPage(Gtk.Stack):
                         item_weights[self._get_link_box_item_id()] = 10000
                 was_set = False
                 weight = 0
-                if row[4] != "0":
+                if int(row[4]) != 0:
                     weight = last_weight + (int(row[4]) * 10000) // sum_of_weights
                     last_weight = weight
                     was_set = True
