@@ -94,7 +94,9 @@ class ParamDialogController:
                 parsed = None
             if parsed is not None:
                 int_matches = [
-                    idx for idx, option in enumerate(param.options) if type(option.value) is int and option.value == parsed
+                    idx
+                    for idx, option in enumerate(param.options)
+                    if type(option.value) is int and option.value == parsed
                 ]
                 if len(int_matches) == 1:
                     return int_matches[0]
