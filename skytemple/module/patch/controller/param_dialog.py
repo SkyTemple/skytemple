@@ -110,7 +110,7 @@ class ParamDialogController:
                 for option in param.options:
                     # We do it like this, because option.value has the correct type,
                     # selected_id is always a string.
-                    if option.value == selected_id:
+                    if str(option.value) == selected_id:
                         return option.value
                 raise TypeError("Unknown option " + selected_id)
             raise TypeError(f"Unknown parameter type {param.type}")
