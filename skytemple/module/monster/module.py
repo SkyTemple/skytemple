@@ -462,57 +462,29 @@ class MonsterModule(AbstractModule):
                 idle_anim1,
                 idle_anim2,
             ) = self.get_export_data(entry)
-            we_are_gender1 = monster_id < FileType.MD.properties().num_entities
+            is_secondary = md_gender2 is not None and monster_id >= FileType.MD.properties().num_entities
+            if is_secondary:
+                target = GenderedConvertEntry(md_gender2, personality2, idle_anim2.value if idle_anim2 else None)
+            else:
+                target = GenderedConvertEntry(md_gender1, personality1, idle_anim1.value if idle_anim1 else None)
 
-            md_gender1_imp = md_gender1
-            portraits1_imp = portraits
-            md_gender2_imp = md_gender2
-            portraits2_imp = portraits2
-            if md_gender2:
-                if we_are_gender1:
-                    md_gender2_imp = None
-                    portraits2_imp = None
-                    personality2 = None
-                    idle_anim2 = None
-                else:
-                    md_gender1_imp = None
-                    portraits1_imp = None
-                    personality1 = None
-                    idle_anim1 = None
-            md_gender1_imp_wrapped = GenderedConvertEntry(
-                md_gender1, personality1, idle_anim1.value if idle_anim1 else None
-            )
-            md_gender2_imp_wrapped = GenderedConvertEntry(
-                md_gender2, personality2, idle_anim2.value if idle_anim2 else None
-            )
-
+            # Passing None for the other form routes a single XML entry to the selected
+            # form and skips the unselected entry when the XML contains both forms.
             monster_xml_import(
                 xml,
-                md_gender1_imp_wrapped,
-                md_gender2_imp_wrapped,
+                None if is_secondary else target,
+                target if is_secondary else None,
                 names,
                 moveset,
                 moveset2,
                 stats,
-                portraits1_imp,
-                portraits2_imp,
+                None if is_secondary else portraits,
+                portraits2 if is_secondary else None,
             )
-            if md_gender2:
-                if we_are_gender1:
-                    if md_gender1_imp_wrapped.personality is not None:
-                        self.set_personality(md_gender1.md_index, md_gender1_imp_wrapped.personality)
-                    if md_gender1_imp_wrapped.idle_anim is not None:
-                        self.set_idle_anim_type(md_gender1.md_index, md_gender1_imp_wrapped.idle_anim)
-                else:
-                    if md_gender2_imp_wrapped.personality is not None:
-                        self.set_personality(md_gender2.md_index, md_gender2_imp_wrapped.personality)
-                    if md_gender2_imp_wrapped.idle_anim is not None:
-                        self.set_idle_anim_type(md_gender2.md_index, md_gender2_imp_wrapped.idle_anim)
-            else:
-                if md_gender1_imp_wrapped.personality is not None:
-                    self.set_personality(md_gender1.md_index, md_gender1_imp_wrapped.personality)
-                if md_gender1_imp_wrapped.idle_anim is not None:
-                    self.set_idle_anim_type(md_gender1.md_index, md_gender1_imp_wrapped.idle_anim)
+            if target.personality is not None:
+                self.set_personality(monster_id, target.personality)
+            if target.idle_anim is not None:
+                self.set_idle_anim_type(monster_id, target.idle_anim)
             if stats:
                 self.set_m_level_bin_entry(getattr(entry, b_attr) - 1, stats)
             if names:
@@ -526,7 +498,7 @@ class MonsterModule(AbstractModule):
 
             portrait_module = self.project.get_module("portrait")
             kao: KaoProtocol = portrait_module.kao
-            portraits = portraits if we_are_gender1 else portraits2
+            portraits = portraits2 if is_secondary else portraits
             if portraits:
                 for i, portrait in enumerate(portraits):
                     if portrait:
