@@ -104,15 +104,11 @@ class ParamDialogController:
                 return value
             elif param.type == Pmd2PatchParameterType.SELECT:
                 assert isinstance(control, Gtk.ComboBoxText)
-                selected_id = control.get_active_id()
-                assert selected_id is not None
+                selected_idx = control.get_active()
                 assert param.options
-                for option in param.options:
-                    # We do it like this, because option.value has the correct type,
-                    # selected_id is always a string.
-                    if str(option.value) == selected_id:
-                        return option.value
-                raise TypeError("Unknown option " + selected_id)
+                if selected_idx < 0 or selected_idx >= len(param.options):
+                    raise TypeError(f"Unknown option index {selected_idx}")
+                return param.options[selected_idx].value
             raise TypeError(f"Unknown parameter type {param.type}")
         except ValueError:
             raise PatchNotConfiguredError(
