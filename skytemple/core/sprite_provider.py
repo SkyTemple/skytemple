@@ -347,13 +347,15 @@ class SpriteProvider:
 
             out_sprite.putalpha(alpha_sprite)
             # Make red transparent
-            data = out_sprite.getdata()
+            image_data = out_sprite.get_flattened_data()
             new_data = []
-            for item in data:
-                if item[0] > 200 and item[1] < 200 and item[2] < 200:
+            for pixel in image_data:
+                assert isinstance(pixel, tuple)
+                if pixel[0] > 200 and pixel[1] < 200 and pixel[2] < 200:
                     new_data.append((255, 255, 255, 0))
                 else:
-                    new_data.append(item)
+                    assert len(pixel) == 4
+                    new_data.append(pixel)
             out_sprite.putdata(new_data)  # type: ignore
 
             # /
@@ -502,7 +504,10 @@ class SpriteProvider:
             with self._dungeon_bin as dungeon_bin:
                 items: ImgItm = dungeon_bin.get(ITM_FILENAME)
             img = items.to_pil(item.sprite, item.palette)
-            alpha = [px % 16 != 0 for px in img.getdata()]
+            alpha = []
+            for px in img.get_flattened_data():
+                assert isinstance(px, int)
+                alpha.append(px % 16 == 0)
             img = img.convert("RGBA")
             alphaimg = Image.new("1", (img.width, img.height))
             alphaimg.putdata(alpha)
